@@ -1,6 +1,6 @@
 
 class Main {
   public static void main(String[] args) {
-   sentimentVal("happy");
+   System.out.println(totalSentiment("sampleReview.txt"));
   }
 }
