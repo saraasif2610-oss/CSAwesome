@@ -169,22 +169,18 @@ public class Review {
  */
   public static double totalSentiment(String filename)
   {
-    // read in the file contents into a string using the textToString method with the filename
-
-    // set up a sentimentTotal variable
-    double sentimentTotal = 0;
-
-    // loop through the file contents 
-
-       // find each word
-       // add in its sentimentVal
-       // set the file contents to start after this word
-   
-   
-
-
-
-   return sentimentTotal; 
+   double totalSent = 0;
+      String text = textToString(fileName);
+      while (text.indexOf(" ")>-1) {
+          int indexL= text.indexOf(" ");
+          String word = text.substring(0,indexL);
+          double senti = sentimentVal(word);
+          totalSent+=senti;
+          text=text.substring(indexL+1);
+      }
+      double fsenti = sentimentVal(text);
+      totalSent+=fsenti;
+      return totalSent;
   }
 
 
