@@ -170,7 +170,7 @@ public class Review {
   public static double totalSentiment(String filename)
   {
    double totalSent = 0;
-      String text = textToString(fileName);
+      String text = textToString(filename);
       while (text.indexOf(" ")>-1) {
           int indexL= text.indexOf(" ");
           String word = text.substring(0,indexL);
@@ -194,10 +194,29 @@ public class Review {
     // determine number of stars between 0 and 4 based on totalSentiment value 
     int stars = 0; // change this!
     // write if statements here
-
-
-  
     // return number of stars
     return stars; 
   }
+
+  // Sara Asif 12/11/2026
+  public static String fakeReview(String filename)
+  {
+    String fakeRev="";
+    String text = textToString(filename);
+      while (text.indexOf(" ")>-1) {
+          int indexL= text.indexOf(" ");
+          String word = text.substring(0,indexL+1);
+          if (word.indexOf("*")==0) {
+            word=randomAdjective()+" ";
+          }
+          fakeRev+=word;
+          text=text.substring(indexL+1);
+      }
+      if (text.indexOf("*")==0) {
+            text=randomAdjective();
+          }
+          fakeRev+=text;
+      return fakeRev;
+  }
 }
+
