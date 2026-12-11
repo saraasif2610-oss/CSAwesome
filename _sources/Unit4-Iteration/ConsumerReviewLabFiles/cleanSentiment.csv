@@ -1566,6 +1566,7 @@ discussion,0.01
 disease,-1.13
 diseases,-1.01
 disgusted,-1.14
+disgusting,-1.14
 dish,0.31
 dishes,-0.07
 dismal,-0.47
@@ -5091,7 +5092,7 @@ slipped,0.05
 slippery,-0.27
 sloping,-0.06
 sloppy,-0.18
-slow,0.93
+slow,-0.93
 slowed,-0.25
 slower,0.34
 slowly,0.04

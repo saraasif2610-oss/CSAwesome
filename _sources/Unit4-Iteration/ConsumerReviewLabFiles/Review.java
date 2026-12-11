@@ -184,19 +184,22 @@ public class Review {
   }
 
 
-  /** Activity 2 starRating method
-     Write the starRating method here which returns the number of stars for the review based on its totalSentiment.
-  */
   public static int starRating(String filename)
   {
     // call the totalSentiment method with the fileName
-
-    // determine number of stars between 0 and 4 based on totalSentiment value 
+    double val = totalSentiment(filename);
+    // determine number of stars between 0 and 4 based on totalSentiment value
     int stars = 0; // change this!
     // write if statements here
+    if (val <- 2) stars=0;
+    else if (val <- 1) stars=1;
+    else if (val<0) stars=2;
+    else if (val<3) stars=3;
+    else stars=4;
     // return number of stars
-    return stars; 
-  }
+    return stars;
+}
+
 
   // Sara Asif 12/11/2026
   public static String fakeReview(String filename)
@@ -207,15 +210,19 @@ public class Review {
           int indexL= text.indexOf(" ");
           String word = text.substring(0,indexL+1);
           if (word.indexOf("*")==0) {
-            word=randomAdjective()+" ";
+            if (sentimentVal(word.substring(1,indexL))<0)
+              word=randomPositiveAdj()+" ";
+            else
+              word=randomNegativeAdj()+" ";
           }
           fakeRev+=word;
           text=text.substring(indexL+1);
       }
-      if (text.indexOf("*")==0) {
-            text=randomAdjective();
-          }
-          fakeRev+=text;
+      if (sentimentVal(text.substring(1,text.length()))<0)
+        text=randomPositiveAdj()+" ";
+      else 
+        text=randomNegativeAdj()+" ";
+      fakeRev+=text;
       return fakeRev;
   }
 }
