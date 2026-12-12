@@ -225,5 +225,27 @@ public class Review {
       fakeRev+=text;
       return fakeRev;
   }
+
+  //Sara Asif 12/11/2026
+  public static String flagComment(String filename)
+  {
+    String text=textToString(filename);
+    double senti=totalSentiment(filename);
+    int exclam = 0;
+    for (int i=0; i<text.length(); i++) {
+      if (text.substring(i,i+1).equals("!"))
+        exclam++;
+    }
+    if (senti<-2 && exclam>=2) {
+      return "Hostile Comment";
+    }
+    else if (senti<-0.5 && exclam>=3) {
+      return "Flagged";
+    }
+    else {
+      return "Approved";
+    }
+  }
 }
+
 
